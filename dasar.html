@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Alya Cantik 🌸</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Trebuchet MS", sans-serif;
+      background: linear-gradient(
+        135deg,
+        #ffd8e8,
+        #fff0f7,
+        #ffc8df
+      );
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* =========================
+       HALAMAN AWAL
+    ========================= */
+
+    .opening {
+      text-align: center;
+      z-index: 20;
+      animation: masuk 1.5s ease;
+    }
+
+    .opening h1 {
+      color: #f45b96;
+      font-size: clamp(45px, 10vw, 85px);
+      text-shadow: 4px 5px 0 white;
+      animation: goyang 3s ease-in-out infinite;
+    }
+
+    .opening p {
+      color: #d94f85;
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .button {
+      margin-top: 30px;
+      padding: 16px 35px;
+
+      border: none;
+      border-radius: 50px;
+
+      background: #ff75ad;
+      color: white;
+
+      font-size: 18px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      box-shadow: 0 8px 25px rgba(230, 74, 137, 0.3);
+
+      animation: denyut 1.5s infinite;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      background: #ff5c9e;
+    }
+
+    @keyframes masuk {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes goyang {
+      0%, 100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes denyut {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .opening.hide {
+      animation: keluar 0.8s forwards;
+    }
+
+    @keyframes keluar {
+      to {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+    }
+
+
+    /* =========================
+       AREA BUNGA
+    ========================= */
+
+    .flower-scene {
+      position: fixed;
+      inset: 0;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .flower-scene.show {
+      opacity: 1;
+    }
+
+
+    /* =========================
+       BUNGA BESAR
+    ========================= */
+
+    .flower {
+      position: relative;
+
+      width: 420px;
+      height: 620px;
+
+      transform: translateY(80px) scale(0.85);
+
+      opacity: 0;
+    }
+
+    .flower-scene.show .flower {
+      animation: bungaMuncul 1.2s ease forwards;
+    }
+
+    @keyframes bungaMuncul {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+
+    /* =========================
+       BATANG
+    ========================= */
+
+    .stem {
+      position: absolute;
+
+      width: 18px;
+      height: 330px;
+
+      left: 201px;
+      bottom: 0;
+
+      background: #6fbd6c;
+      border-radius: 20px;
+
+      transform-origin: bottom;
+
+      transform: scaleY(0);
+
+      animation: batang 1.3s 0.5s ease forwards;
+    }
+
+    @keyframes batang {
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+
+    /* =========================
+       DAUN
+    ========================= */
+
+    .leaf {
+      position: absolute;
+
+      width: 120px;
+      height: 55px;
+
+      background: #7acb76;
+
+      border-radius: 100% 0 100% 0;
+
+      bottom: 130px;
+
+      opacity: 0;
+
+      animation: daunMuncul 0.8s 1.3s forwards;
+    }
+
+    .leaf.left {
+      left: 70px;
+      transform: rotate(-25deg);
+    }
+
+    .leaf.right {
+      right: 70px;
+      transform: scaleX(-1) rotate(-25deg);
+    }
+
+    @keyframes daunMuncul {
+      to {
+        opacity: 1;
+      }
+    }
+
+
+    /* =========================
+       KEPALA BUNGA
+    ========================= */
+
+    .flower-head {
+      position: absolute;
+
+      width: 360px;
+      height: 360px;
+
+      left: 30px;
+      top: 30px;
+
+      transform: scale(0.35);
+
+      transform-origin: center bottom;
+    }
+
+
+    /* =========================
+       KELOPAK BESAR
+    ========================= */
+
+    .petal {
+      position: absolute;
+
+      width: 150px;
+      height: 230px;
+
+      left: 105px;
+      top: 65px;
+
+      background: linear-gradient(
+        135deg,
+        #ffb1d0,
+        #ff76ae
+      );
+
+      border-radius: 70% 70% 50% 50%;
+
+      transform-origin: 50% 100%;
+
+      box-shadow:
+        inset 0 -10px 20px rgba(221, 45, 116, 0.12),
+        0 5px 15px rgba(225, 66, 132, 0.12);
+
+      opacity: 0;
+    }
+
+
+    /* posisi awal kelopak */
+    .petal.p1 {
+      transform: rotate(0deg) scale(0.2);
+    }
+
+    .petal.p2 {
+      transform: rotate(45deg) scale(0.2);
+    }
+
+    .petal.p3 {
+      transform: rotate(90deg) scale(0.2);
+    }
+
+    .petal.p4 {
+      transform: rotate(135deg) scale(0.2);
+    }
+
+    .petal.p5 {
+      transform: rotate(180deg) scale(0.2);
+    }
+
+    .petal.p6 {
+      transform: rotate(225deg) scale(0.2);
+    }
+
+    .petal.p7 {
+      transform: rotate(270deg) scale(0.2);
+    }
+
+    .petal.p8 {
+      transform: rotate(315deg) scale(0.2);
+    }
+
+
+    /* =========================
+       ANIMASI MEKAR
+    ========================= */
+
+    .flower-scene.show .flower-head {
+      animation: kepalaMekar 2s 1.2s ease forwards;
+    }
+
+    @keyframes kepalaMekar {
+      0% {
+        transform: scale(0.35);
+      }
+
+      70% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+
+    .flower-scene.show .p1 {
+      animation: mekar1 1s 1.5s ease forwards;
+    }
+
+    .flower-scene.show .p2 {
+      animation: mekar2 1s 1.65s ease forwards;
+    }
+
+    .flower-scene.show .p3 {
+      animation: mekar3 1s 1.8s ease forwards;
+    }
+
+    .flower-scene.show .p4 {
+      animation: mekar4 1s 1.95s ease forwards;
+    }
+
+    .flower-scene.show .p5 {
+      animation: mekar5 1s 2.1s ease forwards;
+    }
+
+    .flower-scene.show .p6 {
+      animation: mekar6 1s 2.25s ease forwards;
+    }
+
+    .flower-scene.show .p7 {
+      animation: mekar7 1s 2.4s ease forwards;
+    }
+
+    .flower-scene.show .p8 {
+      animation: mekar8 1s 2.55s ease forwards;
+    }
+
+
+    @keyframes mekar1 {
+      to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes mekar2 {
+      to {
+        opacity: 1;
+        transform: rotate(45deg) scale(1);
+      }
+    }
+
+    @keyframes mekar3 {
+      to {
+        opacity: 1;
+        transform: rotate(90deg) scale(1);
+      }
+    }
+
+    @keyframes mekar4 {
+      to {
+        opacity: 1;
+        transform: rotate(135deg) scale(1);
+      }
+    }
+
+    @keyframes mekar5 {
+      to {
+        opacity: 1;
+        transform: rotate(180deg) scale(1);
+      }
+    }
+
+    @keyframes mekar6 {
+      to {
+        opacity: 1;
+        transform: rotate(225deg) scale(1);
+      }
+    }
+
+    @keyframes mekar7 {
+      to {
+        opacity: 1;
+        transform: rotate(270deg) scale(1);
+      }
+    }
+
+    @keyframes mekar8 {
+      to {
+        opacity: 1;
+        transform: rotate(315deg) scale(1);
+      }
+    }
+
+
+    /* =========================
+       TENGAH BUNGA
+    ========================= */
+
+    .center {
+      position: absolute;
+
+      width: 85px;
+      height: 85px;
+
+      left: 137px;
+      top: 138px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(
+        circle,
+        #ffe879 15%,
+        #ffc94f 45%,
+        #f5a832 100%
+      );
+
+      z-index: 20;
+
+      transform: scale(0);
+
+      box-shadow:
+        0 0 15px rgba(255, 191, 67, 0.5);
+    }
+
+    .flower-scene.show .center {
+      animation: tengah 1s 3.3s cubic-bezier(.17,.67,.3,1.5) forwards;
+    }
+
+    @keyframes tengah {
+      to {
+        transform: scale(1);
+      }
+    }
+
+
+    /* =========================
+       BINTIK TENGAH
+    ========================= */
+
+    .dot {
+      position: absolute;
+
+      width: 10px;
+      height: 10px;
+
+      border-radius: 50%;
+
+      background: #e89a2b;
+
+      opacity: 0;
+
+      z-index: 25;
+    }
+
+    .d1 {
+      left: 155px;
+      top: 153px;
+    }
+
+    .d2 {
+      left: 180px;
+      top: 150px;
+    }
+
+    .d3 {
+      left: 205px;
+      top: 160px;
+    }
+
+    .d4 {
+      left: 165px;
+      top: 180px;
+    }
+
+    .d5 {
+      left: 195px;
+      top: 190px;
+    }
+
+    .flower-scene.show .dot {
+      animation: titik 0.5s 3.8s forwards;
+    }
+
+    @keyframes titik {
+      to {
+        opacity: 1;
+      }
+    }
+
+
+    /* =========================
+       TEKS
+    ========================= */
+
+    .message {
+      position: fixed;
+
+      top: 35px;
+
+      width: 100%;
+
+      text-align: center;
+
+      color: #df4f8c;
+
+      opacity: 0;
+
+      transform: translateY(-20px);
+
+      z-index: 50;
+    }
+
+    .message h2 {
+      font-size: 32px;
+    }
+
+    .message p {
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .flower-scene.show .message {
+      animation: pesan 1s 4s forwards;
+    }
+
+    @keyframes pesan {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    /* =========================
+       HATI TERBANG
+    ========================= */
+
+    .heart {
+      position: fixed;
+
+      font-size: 25px;
+
+      pointer-events: none;
+
+      z-index: 100;
+
+      animation: terbang 3s ease-out forwards;
+    }
+
+    @keyframes terbang {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform:
+          translateY(-300px)
+          translateX(var(--x))
+          rotate(20deg)
+          scale(1.2);
+      }
+    }
+
+
+    /* =========================
+       RESPONSIVE HP
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      .flower {
+        transform: translateY(80px) scale(0.65);
+      }
+
+      .flower-scene.show .flower {
+        animation:
+          bungaMunculHP 1.2s ease forwards;
+      }
+
+      @keyframes bungaMunculHP {
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(0.65);
+        }
+      }
+
+      .opening h1 {
+        font-size: 48px;
+      }
+
+      .opening p {
+        font-size: 15px;
+      }
+
+      .message h2 {
+        font-size: 26px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       HALAMAN PERTAMA
+  ========================= -->
+
+  <div class="opening" id="opening">
+
+    <h1>Alya Cantik 🌷</h1>
+
+    <p>ada bunga spesial buat kamu 💗</p>
+
+    <button class="button" onclick="mulai()">
+      ✨ Klik di sini ✨
+    </button>
+
+  </div>
+
+
+  <!-- =========================
+       BUNGA
+  ========================= -->
+
+  <div class="flower-scene" id="scene">
+
+    <div class="message">
+
+      <h2>🌸 Untuk Alya 🌸</h2>
+
+      <p>
+        bunga ini mekar khusus buat kamu 💗
+      </p>
+
+    </div>
+
+
+    <div class="flower">
+
+
+      <!-- BATANG -->
+
+      <div class="stem"></div>
+
+
+      <!-- DAUN -->
+
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+
+
+      <!-- KEPALA BUNGA -->
+
+      <div class="flower-head">
+
+
+        <!-- 8 KELOPAK BESAR -->
+
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="petal p7"></div>
+        <div class="petal p8"></div>
+
+
+        <!-- TENGAH BUNGA -->
+
+        <div class="center"></div>
+
+
+        <!-- BINTIK -->
+
+        <div class="dot d1"></div>
+        <div class="dot d2"></div>
+        <div class="dot d3"></div>
+        <div class="dot d4"></div>
+        <div class="dot d5"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    function mulai() {
+
+      // Hilangkan halaman awal
+      document
+        .getElementById("opening")
+        .classList.add("hide");
+
+
+      // Tunggu sebentar lalu tampilkan bunga
+      setTimeout(function() {
+
+        document
+          .getElementById("scene")
+          .classList.add("show");
+
+
+        // Hati mulai berterbangan
+        buatHati();
+
+      }, 700);
+
+    }
+
+
+    function buatHati() {
+
+      const emoji = [
+        "💗",
+        "💕",
+        "💖",
+        "🌸",
+        "✨"
+      ];
+
+
+      for (let i = 0; i < 25; i++) {
+
+        setTimeout(function() {
+
+          const heart =
+            document.createElement("div");
+
+
+          heart.className = "heart";
+
+          heart.innerHTML =
+            emoji[
+              Math.floor(
+                Math.random() * emoji.length
+              )
+            ];
+
+
+          heart.style.left =
+            Math.random() * 100 + "vw";
+
+
+          heart.style.top =
+            (70 + Math.random() * 25) + "vh";
+
+
+          heart.style.setProperty(
+            "--x",
+            (Math.random() * 150 - 75) + "px"
+          );
+
+
+          heart.style.fontSize =
+            (18 + Math.random() * 20) + "px";
+
+
+          document.body.appendChild(heart);
+
+
+          setTimeout(function() {
+
+            heart.remove();
+
+          }, 3500);
+
+
+        }, i * 150);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
